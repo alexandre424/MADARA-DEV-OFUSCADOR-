@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madara Dev Obfuscator</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Orbitron',sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: radial-gradient(circle at top,#0a0a0a,#000);
+  color:white;
+  overflow:hidden;
+}
+
+/* efeito brilho fundo */
+body::before{
+  content:"";
+  position:absolute;
+  width:200%;
+  height:200%;
+  background:linear-gradient(45deg,#ff0033,#ff9900,#00f0ff,#ff0033);
+  animation:animateBg 8s linear infinite;
+  opacity:0.08;
+}
+
+@keyframes animateBg{
+  0%{transform:translate(-25%,-25%) rotate(0deg);}
+  100%{transform:translate(-25%,-25%) rotate(360deg);}
+}
+
+/* navbar */
+.navbar{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:20px;
+  display:flex;
+  justify-content:center;
+  backdrop-filter:blur(10px);
+}
+
+.logo{
+  font-size:26px;
+  font-weight:700;
+  color:white;
+  letter-spacing:2px;
+}
+
+.logo span{
+  color:#ff0033;
+  text-shadow:0 0 10px #ff0033;
+}
+
+/* card */
+.card{
+  width:420px;
+  padding:30px;
+  border-radius:15px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,0.1);
+  box-shadow:0 0 40px rgba(255,0,51,0.2);
+  animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+.card h3{
+  text-align:center;
+  margin-bottom:20px;
+  color:#ff0033;
+}
+
+/* upload */
+.filescript label{
+  display:block;
+  padding:12px;
+  text-align:center;
+  border-radius:8px;
+  border:1px solid #ff0033;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.filescript label:hover{
+  background:#ff0033;
+  box-shadow:0 0 15px #ff0033;
+}
+
+#num-of-files{
+  margin-top:10px;
+  font-size:12px;
+  color:#ccc;
+}
+
+/* input */
+.inputBox{
+  margin-top:20px;
+}
+
+.inputBox input{
+  width:100%;
+  padding:12px;
+  border-radius:8px;
+  border:1px solid #444;
+  background:#111;
+  color:white;
+}
+
+.inputBox input:focus{
+  border:1px solid #ff0033;
+  box-shadow:0 0 10px #ff0033;
+}
+
+/* botão */
+button{
+  margin-top:20px;
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:10px;
+  background:#ff0033;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 25px #ff0033;
+}
+</style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <h1 class="logo"><span>Madara</span>DEV OFUSCADOR</h1>
+
+      <div class="nav">
+        <a href="#"><div class="t" style="--order: 2">Obfuscator</div></a>
+      </div>
+      <div class="account" style="--order: 4">
+        <div class="profile"></div>
+      </div>
+    </nav>
+
+    <!-- Card -->
+    <form id="form">
+      <div class="card">
+        <div class="card-header">
+          <h3>Obfuscator</h3>
+        </div>
+        <div class="card-body">
+          <div class="filescript">
+            <h3>MADARA DEV PENSANDO NA SUA PROTEÇÃO!</h3>
+            <input type="file" id="file">
+            <label for="file">Select Script</label>
+            <div id="num-of-files">No File Choosen</div>
+            <h5>MANDE SEU ARQUIVO AQUI !</h5>
+          </div>
+          <div class="inputBox">
+            <input type="text" required="" id="key">
+            <span>SUA LOG AQUI</span>
+          </div>
+          <h5>COLOCA SUA LOG DA LOJA (MADARA-DEV OFUSCADOR).</h5>
+          <button type="submit" id="obfuscate">
+            <span>Obfuscate</span><i></i>
+          </button>
+        </div>
+      </div>
+    </form>
+    <script>
+      // declare realkey variable
+      let realKey = "";
+
+      // random chars length
+      let leng = 128;
+      // key integer length xor loop
+      let k = 0;
+
+      // characters
+      const abc = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+      // characters table
+      let abcTab = [];
+
+      // inserting chars
+      for (let i = 0; i < abc.length; i++) {
+        abcTab[i] = abc[i];
+      }
+
+      // ran{m string
+      let ran1 = "";
+      let ran2 = "";
+      let ran3 = "";
+      let ran4 = "";
+      let ran5 = "";
+      let ran6 = "";
+      for (let i = 0; i < leng; i++) {
+        ran1 += abcTab[Math.floor(Math.random() * abcTab.length)];
+        ran2 += abcTab[Math.floor(Math.random() * abcTab.length)];
+        ran3 += abcTab[Math.floor(Math.random() * abcTab.length)];
+        ran4 += abcTab[Math.floor(Math.random() * abcTab.length)];
+        ran5 += abcTab[Math.floor(Math.random() * abcTab.length)];
+        ran6 += abcTab[Math.floor(Math.random() * abcTab.length)];
+      }
+
+      // function encrypt xor
+      const xorE = (sc, key) => {
+        const tabel = [];
+        let k = 0;
+        for (let i = 0; i < sc.length; i++) {
+          let byteValue = sc.charCodeAt(i) + key.charCodeAt(k);
+          k++;
+          tabel.push(byteValue);
+          if (k == key.length) {
+            k = 0;
+          }
+        }
+        return tabel;
+      };
+
+      const xorE2 = (sc, key) => {
+        let tabel = [];
+        for (let i = 0; i < sc.length; i++) {
+          k += 1;
+          let byte = sc.charCodeAt(i) + key.charCodeAt(k);
+          tabel.push(byte);
+          if (k == key.length) {
+            k = 0;
+          }
+        }
+        k = 0;
+        return tabel;
+      };
+
+      // function decrypt xor for testing
+      const xorD = (tabel) => {
+        let hasil = "";
+        for (const v of tabel) {
+          k = k + 1;
+          hasil = hasil + String.fromCharCode(v - key.charCodeAt(k));
+          if (k == key.length) {
+            k = 0;
+          }
+        }
+        return hasil;
+      };
+
+      // declare tabel alibi
+      let tab1 = [];
+      let tab2 = [];
+      let tab3 = [];
+      let tab4 = [];
+      let tab5 = [];
+      let tab6 = [];
+
+      for (let i = 0; i < leng; i++) {
+        // tab1[i] = string.byte(abcTab[math.ranm(1, #abcTab)]
+        tab1[i] =
+          abcTab[Math.floor(Math.random() * abcTab.length)].charCodeAt(0);
+        tab2[i] =
+          abcTab[Math.floor(Math.random() * abcTab.length)].charCodeAt(0);
+        tab3[i] =
+          abcTab[Math.floor(Math.random() * abcTab.length)].charCodeAt(0);
+        tab4[i] =
+          abcTab[Math.floor(Math.random() * abcTab.length)].charCodeAt(0);
+        tab5[i] =
+          abcTab[Math.floor(Math.random() * abcTab.length)].charCodeAt(0);
+        tab6[i] =
+          abcTab[Math.floor(Math.random() * abcTab.length)].charCodeAt(0);
+      }
+
+      tab1 = tab1.join();
+      tab2 = tab2.join();
+      tab3 = tab3.join();
+      tab4 = tab4.join();
+      tab5 = tab5.join();
+      tab6 = tab6.join();
+
+      // function alibi alias pengalhan
+      // @param var1 key
+      // @param var2 string
+      // @param var3 variable
+      // @param tablenya table
+      const alibi = (var1, var2, var3, tablenya) => {
+        return `_ENV={string=string,table=table,math=math,pairs=pairs,load=load,print=print};${var1}="${var2}";${var2}="${var1}";${var3}={${tablenya}};function xor(t)local ciphertext="";for i=1,#${var2} do local byte=string.byte(${var2}, i);local quibit=string.byte(${var1},(i-1)%#${var1}+1);ciphertext=ciphertext..string.char(bit.bxor(byte,quibit));end;return ciphertext;end;bit={bxor=function(a,b)local r,m=0,1;while a>0 and b>0 do local aa,bb=a%2,b%2;r=r+m*((aa+bb)%2);m=m*2;a=math.floor(a/2);b=math.floor(b/2) end;if a>0 then r=r+m*a end;if b>0 then r=r+m*b end;return r;end};xor(${var3})${ran1}z="Encrypt By Yasu";`;
+      };
+
+      // @return function decrypt real
+      const decX = (tabel) => {
+        // ran3
+        let script = ran3;
+        // ran4
+        let keyleng = ran4;
+        // ran1
+        let l = ran1;
+        // ran2
+        let v = ran2;
+        // ran5
+        let hasil = ran5;
+        return `${script}={${tabel.join()}};${keyleng}=0;${hasil}='';for ${l},${v} in pairs(${script}) do ${keyleng}=${keyleng}+1;${hasil}=${hasil}.._ENV["\\115\\116\\114\\105\\110\\103"]["\\99\\104\\97\\114"](${v}-_ENV["\\115\\116\\114\\105\\110\\103"]["\\98\\121\\116\\101"]("${realKey}",${keyleng}));if ${keyleng}==#"${realKey}" then ${keyleng}=0;end;end;if ${ran1}z=="\\69\\110\\99\\114\\121\\112\\116\\32\\66\\121\\32\\89\\97\\115\\117" then _ENV["\\108\\111\\97\\100"](${hasil})() else print("Error whle runing this code");end;`;
+      };
+
+      // @return Gabungan semuanya
+      // Output = templateE + alibi(ran1,ran2,ran3,tab1) + decX(xorE())
+      // console.log(Output)
+
+      const fileInput = document.getElementById("file");
+      const fileChoosen = document.getElementById("num-of-files");
+      const read = new FileReader();
+      const form = document.getElementById("form");
+      console.log(form);
+
+      fileInput.addEventListener("change", () => {
+        let fileName = fileInput.files[0].name;
+        let fileSize = (fileInput.files[0].size / 1024).toFixed(2);
+        if (fileName.endsWith(".lua") || fileName.endsWith(".txt")) {
+          fileChoosen.innerHTML = `${fileName} (${fileSize}Kb)`;
+        } else {
+          fileChoosen.innerHTML = `Please upload only lua file or txt file!`;
+        }
+      });
+
+      form.addEventListener("submit", (event) => {
+        console.log("Encrypting..");
+        let file = document.getElementById("file").files[0];
+        if (file == null) alert("Please upload file first!");
+        let keys = document.getElementById("key").value;
+        console.log(keys);
+        for (let i = 0; i < keys.length; i++) {
+          realKey += "\\" + keys.charCodeAt(i);
+        }
+        read.readAsText(file);
+        read.onload = () => {
+          const sc = read.result;
+          const templateE = `local key=[[${keys}]];${ran1}z="Encrypt By Yasu";${ran2}=${ran1};${ran3}=${ran2};${ran4}=${ran3};${ran5}=${ran4};${ran6}=${ran5};`;
+          const Output =
+            templateE +
+            alibi(ran1, ran2, ran3, tab1) +
+            alibi(ran4, ran2, ran5, tab2) +
+            alibi(ran6, ran3, ran1, tab3) +
+            decX(xorE(sc, keys)) +
+            alibi(ran2, ran4, ran6, tab4) +
+            alibi(ran1, ran4, ran5, tab5) +
+            alibi(ran2, ran1, ran3, tab6);
+          let blob = new Blob([Output], { type: "octet-stream" });
+          const href = URL.createObjectURL(blob);
+          const a = Object.assign(document.createElement("a"), {
+            href,
+            style: "display:none",
+            download: `Encrypted_${file.name}`,
+          });
+          a.click();
+          console.log("Downloading..");
+          URL.revokeObjectURL(href);
+          a.remove();
+        };
+      });
+    </script>
+  
+
+</body></html>
